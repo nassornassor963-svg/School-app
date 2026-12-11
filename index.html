@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learnly - Student Dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%236960ce%22/><path d=%22M16 7 25 11.5v9L16 25 7 20.5v-9Z%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22/></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Learnly home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 9.5v13L16 29 3 22.5v-13L16 3Z"/><path d="m9 13 7 3.5 7-3.5M16 16.5V24"/></svg>
+        </span>
+        <span>Learnly</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="Overview">
+          <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v9h13v-9M9 19v-6h6v6"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="My courses">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16ZM20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5A2.5 2.5 0 0 1 20 21.5v-16Z"/></svg>
+          <span>My courses</span>
+        </button>
+        <button class="nav-item" data-view="Schedule">
+          <svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/><path d="M8 12h3v3H8z"/></svg>
+          <span>Schedule</span>
+        </button>
+        <button class="nav-item" data-view="Assignments">
+          <svg viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM8 12h8M8 16h5"/></svg>
+          <span>Assignments</span>
+          <span class="nav-badge">3</span>
+        </button>
+        <button class="nav-item" data-view="Messages">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg>
+          <span>Messages</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-view="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1a8 8 0 0 0-1.7-1L14.5 3h-4l-.3 3a8 8 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a8 8 0 0 0 1.7 1l.3 3h4l.3-3a8 8 0 0 0 1.7-1l2.4 1 2-3.4-2-1.5c.1-.3.1-.7.1-1Z"/></svg>
+          <span>Settings</span>
+        </button>
+        <button class="profile-card" type="button">
+          <span class="avatar">AJ</span>
+          <span class="profile-copy"><strong>Alex Johnson</strong><small>Student</small></span>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+          <input type="search" placeholder="Search courses, assignments..." aria-label="Search" />
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="welcome">
+          <div>
+            <p class="eyebrow">Friday, December 11</p>
+            <h1>Good morning, Alex <span>👋</span></h1>
+            <p>Here’s what’s happening with your studies today.</p>
+          </div>
+          <button class="primary-button" id="continueButton">
+            Continue learning
+            <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+        </section>
+
+        <section class="stats-grid" aria-label="Study statistics">
+          <article class="stat-card">
+            <span class="stat-icon purple"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16ZM20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5A2.5 2.5 0 0 1 20 21.5v-16Z"/></svg></span>
+            <div><p>Active courses</p><strong>6</strong></div>
+            <span class="trend positive">+2 this term</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><p>Hours studied</p><strong>32.5</strong></div>
+            <span class="trend positive">+4.5 hrs</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon orange"><svg viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM8 12h8M8 16h5"/></svg></span>
+            <div><p>Assignments</p><strong>3</strong></div>
+            <span class="trend neutral">Due this week</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+            <div><p>Avg. grade</p><strong>89%</strong></div>
+            <span class="trend positive">↑ 3%</span>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <div class="left-column">
+            <div class="section-heading">
+              <div><p class="eyebrow">Continue where you left off</p><h2>My courses</h2></div>
+              <button class="text-button" data-view-link="My courses">View all <span>→</span></button>
+            </div>
+
+            <div class="course-grid">
+              <article class="course-card">
+                <div class="course-art math-art">
+                  <span class="course-label">MATHEMATICS</span>
+                  <div class="art-grid">
+                    <span>π</span><span>x²</span><span>√</span>
+                  </div>
+                </div>
+                <div class="course-body">
+                  <h3>Advanced Mathematics</h3>
+                  <p>Chapter 8 · Quadratic Equations</p>
+                  <div class="progress-row"><span>Progress</span><strong>72%</strong></div>
+                  <div class="progress"><span style="width:72%"></span></div>
+                  <button class="course-button" data-course="Advanced Mathematics">Continue lesson</button>
+                </div>
+              </article>
+
+              <article class="course-card">
+                <div class="course-art science-art">
+                  <span class="course-label">SCIENCE</span>
+                  <div class="flask">
+                    <svg viewBox="0 0 180 150" aria-hidden="true">
+                      <path d="M71 17h38M82 17v50L42 125a10 10 0 0 0 9 15h78a10 10 0 0 0 9-15l-40-58V17" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="7"/>
+                      <path d="M63 107c17-15 37 14 54-2l12 24H51l12-22Z" fill="#f7c866"/>
+                      <circle cx="83" cy="102" r="5" fill="#fff"/><circle cx="107" cy="117" r="4" fill="#fff"/>
+                      <circle cx="112" cy="42" r="8" fill="#b9d8ff"/><circle cx="129" cy="60" r="5" fill="#fff"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="course-body">
+                  <h3>General Science</h3>
+                  <p>Unit 5 · States of Matter</p>
+                  <div class="progress-row"><span>Progress</span><strong>48%</strong></div>
+                  <div class="progress"><span style="width:48%"></span></div>
+                  <button class="course-button" data-course="General Science">Continue lesson</button>
+                </div>
+              </article>
+            </div>
+
+            <div class="section-heading assignments-heading">
+              <div><p class="eyebrow">Stay on track</p><h2>Upcoming assignments</h2></div>
+              <button class="text-button" data-view-link="Assignments">View all <span>→</span></button>
+            </div>
+            <div class="assignment-list">
+              <article class="assignment-row">
+                <span class="assignment-icon math-mini">A</span>
+                <div class="assignment-info"><strong>Quadratic Equations Worksheet</strong><span>Advanced Mathematics</span></div>
+                <div class="due-date"><strong>Today</strong><span>11:59 PM</span></div>
+                <button class="row-action" aria-label="Open assignment">→</button>
+              </article>
+              <article class="assignment-row">
+                <span class="assignment-icon science-mini"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M7 15h10"/></svg></span>
+                <div class="assignment-info"><strong>Lab Report: Chemical Reactions</strong><span>General Science</span></div>
+                <div class="due-date"><strong>Tomorrow</strong><span>2:00 PM</span></div>
+                <button class="row-action" aria-label="Open assignment">→</button>
+              </article>
+            </div>
+          </div>
+
+          <aside class="right-column">
+            <article class="schedule-card">
+              <div class="schedule-header"><h2>Today’s schedule</h2><button aria-label="Calendar">▣</button></div>
+              <div class="timeline">
+                <div class="timeline-row"><time>09:00</time><div class="timeline-event purple-event"><strong>Mathematics</strong><span>Room 204 · 45 min</span></div></div>
+                <div class="timeline-row"><time>10:30</time><div class="timeline-event blue-event"><strong>English Literature</strong><span>Room 106 · 60 min</span></div></div>
+                <div class="timeline-row"><time>13:00</time><div class="timeline-event orange-event"><strong>Science Lab</strong><span>Lab 3 · 90 min</span></div></div>
+              </div>
+              <button class="schedule-button" data-view-link="Schedule">View full schedule</button>
+            </article>
+
+            <article class="progress-card">
+              <div class="progress-header"><h2>Weekly progress</h2><button aria-label="More options">•••</button></div>
+              <div class="week-chart" aria-label="Weekly study hours chart">
+                <div><span style="height:52%"></span><small>M</small></div>
+                <div><span style="height:68%"></span><small>T</small></div>
+                <div><span class="active" style="height:88%"></span><small>W</small></div>
+                <div><span style="height:61%"></span><small>T</small></div>
+                <div><span style="height:74%"></span><small>F</small></div>
+                <div><span style="height:38%"></span><small>S</small></div>
+                <div><span style="height:45%"></span><small>S</small></div>
+              </div>
+              <div class="progress-summary"><strong>12h 45m</strong><span>of 15h goal</span></div>
+            </article>
+          </aside>
+        </section>
+      </div>
+    </main>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
