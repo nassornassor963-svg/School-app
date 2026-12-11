@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Learnly - Student Dashboard",
+  "short_name": "Learnly",
+  "description": "Your courses, assignments, and study progress in one place.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fc",
+  "theme_color": "#6960ce",
+  "icons": [
+    {
+      "src": "icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

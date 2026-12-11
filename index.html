@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Learnly - Student Dashboard</title>
+    <meta name="theme-color" content="#6960ce" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%236960ce%22/><path d=%22M16 7 25 11.5v9L16 25 7 20.5v-9Z%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22/></svg>" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -63,6 +65,10 @@
           <input type="search" placeholder="Search courses, assignments..." aria-label="Search" />
         </div>
         <div class="topbar-actions">
+          <button class="install-button" id="installButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+            <span>Install app</span>
+          </button>
           <button class="icon-button" aria-label="Notifications">
             <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
             <span class="notification-dot"></span>

@@ -2,6 +2,8 @@ const navItems = document.querySelectorAll(".nav-item");
 const sidebar = document.querySelector(".sidebar");
 const menuButton = document.querySelector(".menu-button");
 const toast = document.querySelector(".toast");
+const installButton = document.getElementById("installButton");
+let deferredInstallPrompt;
 
 function showToast(message) {
   toast.textContent = message;
@@ -43,3 +45,37 @@ document.getElementById("continueButton").addEventListener("click", () => {
 document.querySelector(".icon-button").addEventListener("click", () => {
   showToast("You have 3 new notifications");
 });
+
+installButton.addEventListener("click", async () => {
+  if (window.matchMedia("(display-mode: standalone)").matches) {
+    showToast("Learnly is already installed");
+    return;
+  }
+
+  if (!deferredInstallPrompt) {
+    showToast("Choose “Install app” in your browser’s address bar or menu");
+    return;
+  }
+
+  const prompt = deferredInstallPrompt;
+  deferredInstallPrompt = undefined;
+  await prompt.prompt();
+  const { outcome } = await prompt.userChoice;
+  showToast(outcome === "accepted" ? "Learnly is installing" : "Installation canceled");
+});
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = undefined;
+  showToast("Learnly installed successfully");
+});
+
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register("./sw.js").catch((error) => {
+    console.error("Service worker registration failed:", error);
+  });
+}
